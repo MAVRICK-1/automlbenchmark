@@ -26,6 +26,7 @@ elif [[ "$VERSION" =~ ^[0-1] ]]; then
     # FLAML 1.2.4 does not work with newer versions of xgboost
     PIP install "xgboost<2"
 elif [[ "$VERSION" =~ ^[2-9] ]]; then
+    PIP install -r "${HERE}/requirements.txt"
     PIP install --no-cache-dir -U ${PKG}${OPTIONALS}==${VERSION}
 else
     TARGET_DIR="${HERE}/lib/${PKG}"
